@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$GLORP · One eye. Only green.</title>
+<meta name="description" content="$GLORP is a one-eyed blob that turns every chart green. Sample memecoin site by DeFi Crier.">
+<link rel="icon" href="/glorp/a/glorp-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14031f;--pu:#2b0b57;--pu2:#4a149a;--lime:#b6ff2e;--yel:#ffe600;--red:#ff3b3b;--grn:#1fdc6a;--cream:#fff7e6;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--pu);color:var(--cream);font-family:'Space Grotesk',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.d{font-family:'Lilita One',sans-serif;letter-spacing:.01em;font-weight:400}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* sticker button */
+.btn{display:inline-flex;align-items:center;gap:10px;font:400 20px 'Lilita One';padding:14px 26px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer;color:var(--ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.b-lime{background:var(--lime)}.b-yel{background:var(--yel)}.b-cr{background:var(--cream)}
+/* marquee */
+.mq{background:var(--lime);color:var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap}
+.mq div{display:inline-flex;gap:28px;padding:10px 0;font:400 18px 'Lilita One';animation:mq 26s linear infinite}
+.mq span{display:inline-flex;align-items:center;gap:28px}
+.mq i{font-style:normal;color:var(--pu2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* nav */
+nav{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font:400 26px 'Lilita One'}
+.logo img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 3px 0 var(--ink))}
+.links{display:flex;gap:30px;font-weight:700;font-size:15px}
+.links a{opacity:.85}.links a:hover{opacity:1;color:var(--lime)}
+nav .btn{font-size:17px;padding:10px 20px;box-shadow:0 4px 0 var(--ink)}
+/* hero */
+.hero{position:relative;padding:20px 0 70px;text-align:center;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,#5d1bc2 0,transparent 70%);pointer-events:none}
+.word{position:relative;font:400 clamp(110px,24vw,330px)/.82 'Lilita One';color:var(--lime);-webkit-text-stroke:5px var(--ink);text-shadow:0 10px 0 var(--ink),0 18px 0 #1a0638;letter-spacing:-.01em;user-select:none}
+.mascot{position:relative;width:min(400px,62vw);margin:-14% auto 0;z-index:2;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 18px 0 rgba(20,3,31,.55));cursor:pointer}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-2deg)}}
+.mascot.chomp{animation:chomp .35s ease}
+@keyframes chomp{40%{transform:scale(1.08,.92)}}
+.tag{position:relative;z-index:3;font:400 clamp(26px,3.6vw,44px)/1.05 'Lilita One';margin-top:18px}
+.tag em{font-style:normal;color:var(--grn);-webkit-text-stroke:1.5px var(--ink)}
+.sub{position:relative;z-index:3;opacity:.8;margin:12px auto 26px;max-width:520px;font-size:17px}
+.ca{position:relative;z-index:3;display:inline-flex;align-items:center;gap:12px;background:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 6px 6px 20px;max-width:100%;box-shadow:0 6px 0 #0a0112}
+.ca code{font:500 14px ui-monospace,Menlo,monospace;color:var(--lime);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ca button{font:400 16px 'Lilita One';background:var(--lime);color:var(--ink);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;flex:none}
+.ctas{position:relative;z-index:3;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.count{position:relative;z-index:3;margin-top:26px;font:400 18px 'Lilita One';color:var(--yel)}
+/* falling candles */
+.cdl{position:absolute;z-index:1;width:22px;cursor:pointer;transition:transform .2s}
+.cdl b{display:block;width:100%;height:100%;background:var(--grn);border:3px solid var(--ink);border-radius:5px;box-shadow:3px 3px 0 var(--ink)}
+.cdl:before{content:"";position:absolute;left:50%;top:-14px;bottom:-14px;width:3px;margin-left:-1.5px;background:var(--ink);z-index:-1}
+.crumb{position:absolute;width:9px;height:9px;background:var(--grn);border:2px solid var(--ink);z-index:4;pointer-events:none}
+/* sections */
+section{padding:110px 0;position:relative}
+.kick{display:inline-block;font:400 16px 'Lilita One';background:var(--yel);color:var(--ink);padding:6px 14px;border:3px solid var(--ink);border-radius:999px;transform:rotate(-3deg);box-shadow:0 4px 0 var(--ink)}
+h2{font:400 clamp(48px,7vw,92px)/.92 'Lilita One';margin:18px 0 22px;-webkit-text-stroke:2px var(--ink);text-shadow:0 6px 0 var(--ink)}
+.lore{background:var(--lime);color:var(--ink);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.lore h2{color:var(--cream)}
+.lore .g{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.lore p{font-size:19px;line-height:1.55;margin-bottom:16px;font-weight:500}
+.frame{background:var(--cream);border:3px solid var(--ink);border-radius:var(--r);padding:12px;box-shadow:10px 10px 0 var(--ink);transform:rotate(2deg)}
+.frame img{border-radius:14px;border:3px solid var(--ink)}
+/* tokenomics */
+.tk{text-align:center}
+.tk h2{color:var(--yel)}
+.stk{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.st{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:var(--r);padding:30px 18px;box-shadow:0 8px 0 var(--ink);transition:transform .25s}
+.st:nth-child(1){transform:rotate(-3deg)}.st:nth-child(2){transform:rotate(2deg);background:var(--yel)}.st:nth-child(3){transform:rotate(-1.5deg);background:var(--lime)}.st:nth-child(4){transform:rotate(3deg)}
+.st:hover{transform:rotate(0) translateY(-8px)}
+.st .n{font:400 clamp(38px,4.4vw,58px)/1 'Lilita One'}
+.st .l{font-weight:700;margin-top:10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.bar{display:flex;height:46px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;margin:56px auto 14px;max-width:900px;box-shadow:0 6px 0 var(--ink)}
+.bar div{display:flex;align-items:center;justify-content:center;font:400 16px 'Lilita One';color:var(--ink)}
+.legend{opacity:.75;font-size:14px}
+/* how */
+.how{background:var(--cream);color:var(--ink);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.how h2{color:var(--pu2);-webkit-text-stroke:0;text-shadow:0 6px 0 var(--lime)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.step{border:3px solid var(--ink);border-radius:var(--r);padding:28px;background:#fff;box-shadow:0 8px 0 var(--ink)}
+.step .k{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:400 30px 'Lilita One';background:var(--lime);border:3px solid var(--ink);margin-bottom:18px}
+.step h3{font:400 28px 'Lilita One';margin-bottom:8px}
+.step p{line-height:1.5;opacity:.8}
+/* memes */
+.memes{text-align:center;overflow:hidden}
+.memes h2{color:var(--lime)}
+.wall{display:flex;justify-content:center;gap:30px;margin-top:50px;flex-wrap:wrap}
+.pol{background:var(--cream);color:var(--ink);padding:12px 12px 16px;border:3px solid var(--ink);border-radius:12px;box-shadow:0 10px 0 var(--ink);width:min(330px,82vw);transition:transform .3s}
+.pol img{border:3px solid var(--ink);border-radius:6px;aspect-ratio:1;object-fit:cover}
+.pol p{font:400 20px 'Lilita One';margin-top:12px}
+.pol:nth-child(1){transform:rotate(-5deg) translateY(16px)}.pol:nth-child(2){transform:rotate(2deg)}.pol:nth-child(3){transform:rotate(6deg) translateY(22px)}
+.pol:hover{transform:rotate(0) scale(1.04)}
+/* roadmap */
+.rm{background:var(--ink)}
+.rm h2{color:var(--cream);text-shadow:0 6px 0 var(--pu2)}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.ph{border:3px solid var(--lime);border-radius:var(--r);padding:30px;position:relative}
+.ph .p{font:400 15px 'Lilita One';color:var(--ink);background:var(--lime);display:inline-block;padding:4px 12px;border-radius:999px}
+.ph h3{font:400 34px 'Lilita One';margin:16px 0 12px;color:var(--lime)}
+.ph li{list-style:none;padding:7px 0;opacity:.85;display:flex;gap:10px}
+.ph li:before{content:"";flex:none;width:12px;height:12px;margin-top:5px;border-radius:3px;background:var(--yel);border:2px solid var(--cream)}
+.ph.done li:before{background:var(--lime)}
+/* footer */
+footer{background:var(--lime);color:var(--ink);border-top:3px solid var(--ink);text-align:center;padding:80px 0 30px;overflow:hidden}
+footer .big{font:400 clamp(90px,20vw,260px)/.85 'Lilita One';color:var(--cream);-webkit-text-stroke:4px var(--ink);text-shadow:0 10px 0 var(--ink)}
+.soc{display:flex;gap:16px;justify-content:center;margin:34px 0}
+.fine{font-size:13px;opacity:.7;max-width:640px;margin:30px auto 0;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);opacity:0;background:var(--ink);color:var(--lime);font:400 18px 'Lilita One';padding:12px 22px;border-radius:999px;border:3px solid var(--lime);transition:transform .3s;z-index:50}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+  .links{display:none}
+  .lore .g,.steps,.phases{grid-template-columns:1fr}
+  .stk{grid-template-columns:1fr 1fr}
+  section{padding:80px 0}
+  .word{-webkit-text-stroke:3px var(--ink);text-shadow:0 6px 0 var(--ink),0 11px 0 #1a0638}
+  .ca code{font-size:12px;max-width:52vw}
+  .bar div{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mq"><div id="mq"></div></div>
+
+<header class="hero" id="top">
+  <div class="wrap"><nav>
+    <a class="logo" href="#top"><img src="/glorp/a/glorp-sm.webp" alt="">$GLORP</a>
+    <div class="links"><a href="#lore">Lore</a><a href="#tokenomics">Tokenomics</a><a href="#buy">How to buy</a><a href="#memes">Memes</a></div>
+    <a class="btn b-lime" href="#buy">Buy $GLORP</a>
+  </nav></div>
+  <div class="word" aria-hidden="true">GLORP</div>
+  <img class="mascot" id="mascot" src="/glorp/a/glorp.webp" alt="Glorp, a one-eyed green blob hugging a green candle">
+  <h1 class="tag">One eye. <em>Only green.</em><br>Every chart he touches pumps.</h1>
+  <p class="sub">Glorp has never seen a red candle. Hold him close and your chart might not either.</p>
+  <div class="ca"><code id="ca">GLoRP1111111111111111111111111111111pump</code><button id="copy">Copy CA</button></div>
+  <div class="ctas"><a class="btn b-yel" href="#buy">Buy now</a><a class="btn b-cr" href="#tokenomics">Chart</a></div>
+  <div class="count">Tap the green candles. Candles stacked: <span id="n">0</span></div>
+</header>
+
+<section class="lore" id="lore"><div class="wrap g">
+  <div class="rv">
+    <span class="kick">The lore</span>
+    <h2>Born in<br>a green week.</h2>
+    <p>Nobody knows where Glorp came from. One day the chart went green for nine days straight, and on the tenth day traders found a little blob hugging the biggest candle on the screen.</p>
+    <p>Wherever he showed up, the candles kept stacking. Green on green on green, with a one-eyed grin in the corner of every chart.</p>
+    <p>Now Glorp has a coin, a community and one rule: only green.</p>
+  </div>
+  <div class="frame rv"><img src="/glorp/a/desk.webp" alt="Glorp celebrating at a desk full of green charts" loading="lazy"></div>
+</div></section>
+
+<section class="tk" id="tokenomics"><div class="wrap">
+  <span class="kick">Tokenomics</span>
+  <h2>Simple. Fair. Hungry.</h2>
+  <div class="stk">
+    <div class="st rv"><div class="n">1B</div><div class="l">Total supply</div></div>
+    <div class="st rv"><div class="n">0/0</div><div class="l">Buy / sell tax</div></div>
+    <div class="st rv"><div class="n">100%</div><div class="l">LP burned</div></div>
+    <div class="st rv"><div class="n">Gone</div><div class="l">Mint revoked</div></div>
+  </div>
+  <div class="bar rv">
+    <div style="flex:90;background:var(--lime)">90% Liquidity</div>
+    <div style="flex:6;background:var(--yel)">6%</div>
+    <div style="flex:4;background:var(--grn)">4%</div>
+  </div>
+  <p class="legend">90% liquidity pool · 6% community and memes · 4% listings</p>
+</div></section>
+
+<section class="how" id="buy"><div class="wrap">
+  <span class="kick">How to buy</span>
+  <h2>Three steps to glorp.</h2>
+  <div class="steps">
+    <div class="step rv"><div class="k">1</div><h3>Get a wallet</h3><p>Download a Solana wallet app and save your recovery phrase somewhere safe.</p></div>
+    <div class="step rv"><div class="k">2</div><h3>Load up SOL</h3><p>Buy SOL on any exchange and send it to your wallet address.</p></div>
+    <div class="step rv"><div class="k">3</div><h3>Swap for $GLORP</h3><p>Paste the contract address into your favourite DEX and swap. Welcome to the blob.</p></div>
+  </div>
+</div></section>
+
+<section class="memes" id="memes"><div class="wrap">
+  <span class="kick">Meme wall</span>
+  <h2>Glorp in the wild.</h2>
+  <div class="wall">
+    <div class="pol rv"><img src="/glorp/a/moon.webp" alt="Glorp relaxing on the moon" loading="lazy"><p>Me after one green candle</p></div>
+    <div class="pol rv"><img src="/glorp/a/glorp.webp" alt="Glorp portrait" loading="lazy" style="background:var(--yel);object-fit:contain;padding:14px"><p>Official portrait, mid snack</p></div>
+    <div class="pol rv"><img src="/glorp/a/pile.webp" alt="A pile of cheering Glorps" loading="lazy"><p>The community at 3am</p></div>
+  </div>
+</div></section>
+
+<section class="rm"><div class="wrap">
+  <span class="kick">Roadmap</span>
+  <h2>The plan.</h2>
+  <div class="phases">
+    <div class="ph done rv"><span class="p">Phase 1</span><h3>Launch</h3><ul><li>Launch $GLORP</li><li>Burn the LP</li><li>First 1,000 holders</li></ul></div>
+    <div class="ph rv"><span class="p">Phase 2</span><h3>Grow</h3><ul><li>Meme contests every week</li><li>Tracker listings</li><li>10,000 blobs strong</li></ul></div>
+    <div class="ph rv"><span class="p">Phase 3</span><h3>Glorp everything</h3><ul><li>Exchange listings</li><li>Glorp merch drop</li><li>Paint every chart green</li></ul></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="big">$GLORP</div>
+  <div class="soc"><a class="btn b-cr" href="#top">X / Twitter</a><a class="btn b-yel" href="#top">Telegram</a><a class="btn b-cr" href="#top">Chart</a></div>
+  <p class="fine">Sample site designed and built by <a href="https://defi-crier.vercel.app" style="text-decoration:underline">DeFi Crier</a>. $GLORP is a made-up coin for this showcase, not a real token. Nothing here is financial advice.</p>
+</div></footer>
+<div class="toast" id="toast">Copied. Glorp approves.</div>
+
+<script>
+// marquee
+const words=['$GLORP','ONLY GREEN CANDLES','0% TAX','LP BURNED','MINT REVOKED','ONE EYE ZERO CHILL'];
+const seg='<span>'+words.map(w=>w+' <i>✦</i>').join(' ')+'</span>';document.getElementById('mq').innerHTML=seg.repeat(6);
+// copy CA
+const toast=document.getElementById('toast');
+document.getElementById('copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('ca').textContent).catch(()=>{});toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1600)};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// candles that drift up the hero; tap to glorp
+const hero=document.querySelector('.hero'),mascot=document.getElementById('mascot'),nEl=document.getElementById('n');let n=0;const cs=[];
+const px=()=>{const m=innerWidth<700?15:30;const r=Math.random()*m*2;return r<m?2+r:98-(r-m)};
+function spawn(init){const c=document.createElement('div');c.className='cdl';const h=34+Math.random()*50;c.style.height=h+'px';c.innerHTML='<b></b>';
+  const o={el:c,x:Math.random()*100,y:init?Math.random()*100:108,v:.025+Math.random()*.035,s:.7+Math.random()*.6,r:(Math.random()-.5)*30,w:Math.random()*6};
+  o.x=px();
+  c.onclick=e=>{e.stopPropagation();eat(o)};hero.appendChild(c);cs.push(o)}
+function eat(o){const r=o.el.getBoundingClientRect(),hr=hero.getBoundingClientRect();
+  for(let i=0;i<10;i++){const k=document.createElement('div');k.className='crumb';k.style.left=(r.left-hr.left+r.width/2)+'px';k.style.top=(r.top-hr.top+r.height/2)+'px';hero.appendChild(k);
+    const a=Math.random()*Math.PI*2,d=30+Math.random()*60;k.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+40}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:700,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>k.remove()}
+  o.el.remove();cs.splice(cs.indexOf(o),1);nEl.textContent=++n;mascot.classList.remove('chomp');void mascot.offsetWidth;mascot.classList.add('chomp');setTimeout(()=>mascot.classList.remove('chomp'),400);spawn(false)}
+mascot.addEventListener('animationend',()=>mascot.classList.remove('chomp'));
+for(let i=0;i<(innerWidth<700?7:12);i++)spawn(true);
+let last=performance.now();
+(function tick(t){const dt=Math.min(50,t-last);last=t;for(const o of cs.slice()){o.y-=o.v*dt/16;o.w+=dt/900;if(o.y<-12){o.y=108;o.x=px()}
+  o.el.style.left=o.x+'%';o.el.style.top=o.y+'%';o.el.style.transform=`scale(${o.s}) rotate(${o.r+Math.sin(o.w)*8}deg)`}requestAnimationFrame(tick)})(last);
+</script>
+</body>
+</html>
